@@ -83,10 +83,31 @@ The existing `setFormula()`, `setVariables()`, and `calculate()` API is unchange
 
 | Expression feature | Supported values |
 | --- | --- |
-| Arithmetic operators | `+`, `-`, `*`, `/`, `^` |
+| Arithmetic operators | `+`, `-`, `*`, `/`, `^`, unary `+` and `-` |
+| Numeric literals | Integers, decimals, and scientific notation |
 | Grouping and constants | Parentheses, `pi` |
 | Functions | `abs`, `cos`, `exp`, `log`, `sin`, `sqrt`, `tan` |
 | Variables | Names can contain ASCII letters, digits, underscores, and dots |
+
+### Operator precedence and input errors
+
+From highest to lowest precedence: parentheses and function calls, powers
+(`^`, right-associative), unary `+` and `-`, multiplication and division,
+then addition and subtraction. Operators at the last two levels group left
+to right. For example, `2^3^2` is `2^(3^2)` (512), `-2^2` is `-(2^2)`
+(-4), and `(-2)^2` is 4.
+
+Nested groups and functions are supported. The parser recognizes `pi` only
+as a complete identifier, not as part of a variable name. Malformed input
+throws `FormulaParserException` during `setFormula()` or `compile()`, with
+a zero-based byte offset for syntax errors. A successful `setFormula()`
+starts with fresh variables; call `setVariables()` again. An invalid
+replacement leaves the preceding formula and values intact.
+
+Compared with the legacy parser, ambiguous power expressions such as
+`2^3^2` and `-2^2` can give different results; add explicit parentheses if
+you relied on the old grouping. Inputs such as `1 +` or `2 + @3` are rejected
+rather than partially evaluated.
 
 Trigonometric functions take degrees. The result of `calculate()` is a
 `float`; arithmetic uses PHP floating-point precision.
