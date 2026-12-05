@@ -10,15 +10,14 @@ formula once, then supply different variable values without parsing it again.
 
 ## Installation
 
-Install the current PHP 8 branch from [Packagist](https://packagist.org/packages/carriongrow/formula_parser):
+Install the stable package from [Packagist](https://packagist.org/packages/carriongrow/formula_parser):
 
 ```sh
-composer require carriongrow/formula_parser:dev-master
+composer require carriongrow/formula_parser:^2.0
 ```
 
-`dev-master` is a development branch, not a tagged release. For the latest
-tagged stable package, use `composer require carriongrow/formula_parser`.
-The stable badge describes the published tag, not the branch documented here.
+To try unreleased changes, opt into `carriongrow/formula_parser:dev-master`
+instead. The version badge shows the latest stable tag.
 
 The current branch supports PHP 8.0–8.6. PHP 8.0 and 8.1 are tested for legacy
 compatibility; choose a [maintained PHP version](https://www.php.net/supported-versions.php)
@@ -57,6 +56,30 @@ echo $parser->calculate(), PHP_EOL; // 40
 $parser->setVariables(['price' => 7.5, 'quantity' => 2]);
 echo $parser->calculate(), PHP_EOL; // 25
 ```
+
+### Evaluate with independent inputs
+
+The `compile()` API is currently available on the development branch. It
+builds the expression tree once; each `evaluate()` call supplies its own values.
+
+```php
+<?php
+
+use CarrionGrow\FormulaParser\FormulaParser;
+
+require __DIR__ . '/vendor/autoload.php';
+
+$quote = FormulaParser::compile('price * quantity + 10');
+
+echo $quote->evaluate(['price' => 7.5, 'quantity' => 4]), PHP_EOL; // 40
+echo $quote->evaluate(['price' => 8, 'quantity' => 2]), PHP_EOL;   // 26
+```
+
+Each call must provide a numeric value for every variable in the formula.
+A missing or non-numeric value throws `FormulaParserException`; no value is
+reused from earlier calls. Numeric strings are accepted and extra keys are
+ignored. Constant formulas can call `evaluate()` without an argument.
+The existing `setFormula()`, `setVariables()`, and `calculate()` API is unchanged.
 
 | Expression feature | Supported values |
 | --- | --- |
