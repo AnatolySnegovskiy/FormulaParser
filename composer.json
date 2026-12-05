@@ -1,6 +1,6 @@
 {
     "name": "carriongrow/formula_parser",
-    "description": "Parses formulas, with the possibility of a deferred solution with substitution of user variables",
+    "description": "Parse arithmetic formulas once and evaluate them with different variables.",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -25,7 +25,38 @@
         "CarrionGrow\\FormulaParser\\Test\\": "test/"
     },
     "scripts": {
-        "test": "phpunit",
-        "lint": "phpcs"
+        "test": "@php vendor/bin/phpunit",
+        "test:coverage": [
+            "@php vendor/bin/phpunit --coverage-filter=src --coverage-clover=coverage.xml --coverage-text",
+            "@php tools/verify-coverage.php coverage.xml"
+        ],
+        "lint": "@php vendor/bin/phpcs",
+        "analyse": [
+            "@composer --working-dir=tools/psalm install --no-interaction --prefer-dist --no-progress",
+            "@php tools/psalm/vendor/bin/psalm --config=psalm.xml --no-cache"
+        ],
+        "check": [
+            "@test",
+            "@lint",
+            "@analyse"
+        ]
+    },
+    "keywords": [
+        "arithmetic",
+        "expression",
+        "formula",
+        "parser"
+    ],
+    "homepage": "https://github.com/AnatolySnegovskiy/FormulaParser",
+    "support": {
+        "issues": "https://github.com/AnatolySnegovskiy/FormulaParser/issues",
+        "source": "https://github.com/AnatolySnegovskiy/FormulaParser"
+    },
+    "scripts-descriptions": {
+        "test": "Run the PHPUnit test suite.",
+        "test:coverage": "Run PHPUnit with Xdebug and require 100% line coverage.",
+        "lint": "Check source, tests, and tools against PSR-12.",
+        "analyse": "Run the isolated Psalm static analyser.",
+        "check": "Run tests, style checks, and static analysis."
     }
 }

@@ -1,0 +1,12 @@
+{
+    "name": "carriongrow/formula-parser-analysis",
+    "description": "Isolated development tools for FormulaParser static analysis",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "vimeo/psalm": "^6.21.4"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
