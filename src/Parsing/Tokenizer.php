@@ -33,6 +33,10 @@ final class Tokenizer
                 if ($matches['number'] !== null) {
                     $type = Token::NUMBER;
                 } elseif ($matches['identifier'] !== null) {
+                    if (preg_match('/\A[0-9.]+\z/', $matches['identifier']) === 1) {
+                        throw new FormulaParserException('Invalid numeric literal at byte ' . $offset);
+                    }
+
                     $type = Token::IDENTIFIER;
                 } else {
                     $type = Token::SYMBOL;

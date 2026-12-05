@@ -98,7 +98,9 @@ to right. For example, `2^3^2` is `2^(3^2)` (512), `-2^2` is `-(2^2)`
 (-4), and `(-2)^2` is 4.
 
 Nested groups and functions are supported. The parser recognizes `pi` only
-as a complete identifier, not as part of a variable name. Malformed input
+as a complete identifier, not as part of a variable name. Tokens made only of
+digits and dots must be valid numbers: `.5` and `2.` are valid, but `1.2.3`
+is rejected. Dotted variable names like `x.y` still work. Malformed input
 throws `FormulaParserException` during `setFormula()` or `compile()`, with
 a zero-based byte offset for syntax errors. A successful `setFormula()`
 starts with fresh variables; call `setVariables()` again. An invalid

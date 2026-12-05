@@ -52,6 +52,9 @@ final class TokenizedFormulaTest extends TestCase
     {
         $cases = [
             '2 + @3' => 'Unexpected character at byte 4',
+            '1.2.3' => 'Invalid numeric literal at byte 0',
+            '2 + 1.2.3' => 'Invalid numeric literal at byte 4',
+            '.' => 'Invalid numeric literal at byte 0',
             '2 3' => 'Expected end of formula, found "3" at byte 2',
             '2)' => 'Expected end of formula, found ")" at byte 1',
             '(2 + 3' => 'Expected ")", found end of formula at byte 6',
@@ -67,6 +70,23 @@ final class TokenizedFormulaTest extends TestCase
                 self::assertSame($message, $exception->getMessage(), $formula);
             }
         }
+    }
+
+    public function testSetFormulaRejectsMalformedDecimalWithoutReplacingTheActiveFormula(): void
+    {
+        $parser = new FormulaParser();
+        $parser->setFormula('.5 + 2. + x.y');
+        $parser->setVariables(['x.y' => 2]);
+        self::assertSame(4.5, $parser->calculate());
+
+        try {
+            $parser->setFormula('2 + 1.2.3');
+            self::fail('Expected a syntax error.');
+        } catch (FormulaParserException $exception) {
+            self::assertSame('Invalid numeric literal at byte 4', $exception->getMessage());
+        }
+
+        self::assertSame(4.5, $parser->calculate());
     }
 
     public function testReplacingAFormulaDoesNotReuseBindingsOrClobberItOnError(): void
