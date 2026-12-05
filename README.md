@@ -13,8 +13,11 @@ formula once, then supply different variable values without parsing it again.
 Install the stable package from [Packagist](https://packagist.org/packages/carriongrow/formula_parser):
 
 ```sh
-composer require carriongrow/formula_parser:^2.0
+composer require carriongrow/formula_parser:^3.0
 ```
+
+Upgrading from 2.x? Review the [behavior changes](#operator-precedence-and-input-errors)
+for existing formulas. Stay on `^2.0` if you need the previous behavior.
 
 To try unreleased changes, opt into `carriongrow/formula_parser:dev-master`
 instead. The version badge shows the latest stable tag.
@@ -59,8 +62,8 @@ echo $parser->calculate(), PHP_EOL; // 25
 
 ### Evaluate with independent inputs
 
-The `compile()` API is currently available on the development branch. It
-builds the expression tree once; each `evaluate()` call supplies its own values.
+Available since v3.0.0, `compile()` builds the expression tree once. Each
+`evaluate()` call supplies its own values.
 
 ```php
 <?php
@@ -79,7 +82,8 @@ Each call must provide a numeric value for every variable in the formula.
 A missing or non-numeric value throws `FormulaParserException`; no value is
 reused from earlier calls. Numeric strings are accepted and extra keys are
 ignored. Constant formulas can call `evaluate()` without an argument.
-The existing `setFormula()`, `setVariables()`, and `calculate()` API is unchanged.
+The legacy `setFormula()`, `setVariables()`, and `calculate()` methods remain
+available. A successful `setFormula()` clears previous variable bindings.
 
 | Expression feature | Supported values |
 | --- | --- |
