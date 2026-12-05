@@ -5,9 +5,4 @@
             <directory>test</directory>
         </testsuite>
     </testsuites>
-    <coverage processUncoveredFiles="true">
-        <include>
-            <directory>src</directory>
-        </include>
-    </coverage>
 </phpunit>

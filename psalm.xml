@@ -2,6 +2,8 @@
 <psalm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns="https://getpsalm.org/schema/config"
        errorLevel="1"
+       phpVersion="8.0"
+       ensureOverrideAttribute="false"
        findUnusedCode="false">
     <projectFiles>
         <directory name="src" />
@@ -9,4 +11,8 @@
             <directory name="vendor" />
         </ignoreFiles>
     </projectFiles>
+    <issueHandlers>
+        <!-- Autoloadable classes may be extended by downstream applications. -->
+        <ClassMustBeFinal errorLevel="suppress" />
+    </issueHandlers>
 </psalm>

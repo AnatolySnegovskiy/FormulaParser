@@ -8,9 +8,8 @@ use CarrionGrow\FormulaParser\Config;
 use CarrionGrow\FormulaParser\Exceptions\FormulaParserException;
 use CarrionGrow\FormulaParser\FormulaParser;
 use CarrionGrow\FormulaParser\Functions\FunctionRegistry;
-use Mockery;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
+use ReflectionMethod;
 
 class FormulaParserEdgeCasesTest extends TestCase
 {
@@ -71,8 +70,10 @@ class FormulaParserEdgeCasesTest extends TestCase
     public function testMakeTreeThrowsWhenOperandsMissing(): void
     {
         $parser = new FormulaParser();
-        $method = new \ReflectionMethod(FormulaParser::class, 'makeTree');
-        $method->setAccessible(true);
+        $method = new ReflectionMethod(FormulaParser::class, 'makeTree');
+        if (PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $this->expectException(FormulaParserException::class);
         $method->invoke($parser, [], FunctionRegistry::create('+'));
     }
@@ -80,8 +81,10 @@ class FormulaParserEdgeCasesTest extends TestCase
     public function testGetLastKeyThrowsWhenTreeEmpty(): void
     {
         $parser = new FormulaParser();
-        $method = new \ReflectionMethod(FormulaParser::class, 'getLastKey');
-        $method->setAccessible(true);
+        $method = new ReflectionMethod(FormulaParser::class, 'getLastKey');
+        if (PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $this->expectException(FormulaParserException::class);
         $method->invoke($parser);
     }
