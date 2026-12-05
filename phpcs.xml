@@ -3,4 +3,5 @@
     <rule ref="PSR12"/>
     <file>src</file>
     <file>test</file>
+    <file>tools/verify-coverage.php</file>
 </ruleset>

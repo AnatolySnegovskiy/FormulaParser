@@ -1,8 +1,9 @@
-composer.phar
-composer.lock
+/composer.phar
+/composer.lock
 /vendor/
 /.idea/
 
 /.phpunit.cache/
 /.phpunit.result.cache
 /coverage.xml
+/tools/psalm/vendor/
