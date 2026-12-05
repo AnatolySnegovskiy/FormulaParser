@@ -6,19 +6,13 @@ namespace CarrionGrow\FormulaParser\Test;
 
 use CarrionGrow\FormulaParser\ExpressionNode;
 use CarrionGrow\FormulaParser\Functions\FunctionInterface;
-use Mockery;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Unit tests for the ExpressionNode class.
-*/
+ */
 class ExpressionNodeTest extends TestCase
 {
-    protected function tearDown(): void
-    {
-        Mockery::close();
-    }
-
     /**
      * Verify that a numeric node created via createFromNumber keeps the provided value.
      */
@@ -36,11 +30,11 @@ class ExpressionNodeTest extends TestCase
         $left = ExpressionNode::createFromNumber(2);
         $right = ExpressionNode::createFromNumber(3);
 
-        $function = Mockery::mock(FunctionInterface::class);
-        $function->shouldReceive('calculate')
-            ->once()
+        $function = $this->createMock(FunctionInterface::class);
+        $function->expects($this->once())
+            ->method('calculate')
             ->with(2.0, 3.0)
-            ->andReturn(5.0);
+            ->willReturn(5.0);
 
         $node = ExpressionNode::createFromOperands($left, $function, $right);
 
@@ -54,11 +48,11 @@ class ExpressionNodeTest extends TestCase
     {
         $left = ExpressionNode::createFromNumber(1);
         $right = ExpressionNode::createFromNumber(2);
-        $function = Mockery::mock(FunctionInterface::class);
-        $function->shouldReceive('calculate')
-            ->once()
+        $function = $this->createMock(FunctionInterface::class);
+        $function->expects($this->once())
+            ->method('calculate')
             ->with(1.0, 2.0)
-            ->andReturn(3.0);
+            ->willReturn(3.0);
 
         $node = new ExpressionNode();
         $node->setLeftNode($left)

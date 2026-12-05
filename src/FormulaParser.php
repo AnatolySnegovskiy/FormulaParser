@@ -87,7 +87,7 @@ class FormulaParser
 
             if (
                 (empty($charList) || in_array($char, [' ', '+', '-', '*', '/', '^']))
-                && !empty($numeric)
+                && $numeric !== ''
                 && $numeric !== '-'
             ) {
                 if (strpos($numeric, 'pi') !== false) {

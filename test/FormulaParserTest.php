@@ -10,6 +10,28 @@ use PHPUnit\Framework\TestCase;
 
 class FormulaParserTest extends TestCase
 {
+    public function testZeroIsANumericOperand(): void
+    {
+        foreach (['0', '0 + 0', '2 * 0', 'sin(0)'] as $formula) {
+            $parser = new FormulaParser();
+            $parser->setFormula($formula);
+
+            $this->assertSame(0.0, $parser->calculate(), $formula);
+        }
+    }
+
+    public function testRecalculateSameExpressionWithNewVariables(): void
+    {
+        $parser = new FormulaParser();
+        $parser->setFormula('a * b');
+
+        $parser->setVariables(['a' => 2, 'b' => 3]);
+        $this->assertSame(6.0, $parser->calculate());
+
+        $parser->setVariables(['a' => 0, 'b' => 5]);
+        $this->assertSame(0.0, $parser->calculate());
+    }
+
     public function testGetConfig(): void
     {
         $parser = new FormulaParser();
