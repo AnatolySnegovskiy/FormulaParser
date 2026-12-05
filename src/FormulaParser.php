@@ -16,7 +16,7 @@ class FormulaParser
     private $treeNodes = [];
 
     /**
-     * @var ExpressionNode[]
+     * @var array<string, ExpressionNode>
      */
     private $variableNodes = [];
 
@@ -37,6 +37,19 @@ class FormulaParser
     {
         $this->parseFormula($formula);
         $this->lastNode = $this->treeNodes[$this->getLastKey()];
+    }
+
+    /**
+     * Parse an expression once for independent evaluations.
+     *
+     * @throws FormulaParserException
+     */
+    public static function compile(string $formula): CompiledFormula
+    {
+        $parser = new self();
+        $rootKey = $parser->parseFormula($formula);
+
+        return new CompiledFormula($parser->treeNodes[$rootKey], $parser->variableNodes);
     }
 
     public function setVariables(array $variables): void
