@@ -7,9 +7,7 @@ namespace CarrionGrow\FormulaParser\Test;
 use CarrionGrow\FormulaParser\Config;
 use CarrionGrow\FormulaParser\Exceptions\FormulaParserException;
 use CarrionGrow\FormulaParser\FormulaParser;
-use CarrionGrow\FormulaParser\Functions\FunctionRegistry;
 use PHPUnit\Framework\TestCase;
-use ReflectionMethod;
 
 class FormulaParserEdgeCasesTest extends TestCase
 {
@@ -67,25 +65,19 @@ class FormulaParserEdgeCasesTest extends TestCase
         $this->assertEquals(sin(deg2rad(-5)), $parser->calculate());
     }
 
-    public function testMakeTreeThrowsWhenOperandsMissing(): void
+    public function testMissingRightOperandThrows(): void
     {
-        $parser = new FormulaParser();
-        $method = new ReflectionMethod(FormulaParser::class, 'makeTree');
-        if (PHP_VERSION_ID < 80100) {
-            $method->setAccessible(true);
-        }
         $this->expectException(FormulaParserException::class);
-        $method->invoke($parser, [], FunctionRegistry::create('+'));
+        $this->expectExceptionMessage('Expected an operand, found end of formula at byte 3');
+
+        (new FormulaParser())->setFormula('1 +');
     }
 
-    public function testGetLastKeyThrowsWhenTreeEmpty(): void
+    public function testWhitespaceOnlyFormulaThrows(): void
     {
-        $parser = new FormulaParser();
-        $method = new ReflectionMethod(FormulaParser::class, 'getLastKey');
-        if (PHP_VERSION_ID < 80100) {
-            $method->setAccessible(true);
-        }
         $this->expectException(FormulaParserException::class);
-        $method->invoke($parser);
+        $this->expectExceptionMessage('Empty Formula');
+
+        FormulaParser::compile(" \t\n");
     }
 }
